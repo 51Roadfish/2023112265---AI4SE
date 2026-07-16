@@ -1,0 +1,67 @@
+﻿pr_id,input,reference,generated
+139714,"Review the following code changes:
+--- test/e2e/autoscaling/horizontal_pod_autoscaling.go
+@@ -201,6 ",The flake is for sale up events - is there any reason to change this for `scaleDown`? is there any known flake for this as well? ,(e.g. lambda x: x.foo.bar.hello.what) -> (e.g. lambda x: x.foo.bar.hello.what) -> (e.g. lambda x: x.foo.
+139746,"Review the following code changes:
+--- pkg/api/testing/validation_test.go
+@@ -53,8 +53,6 @@ func Tes","```suggestion
+```
+There is no autoscaling/v1beta1 and autoscaling/v1beta2 registered.","standard"", Version: ""v1""} """""" line = 'from'+ self.name + '\n' if self.is_disabled() else 'to'+ self.name if self.module_name == '__main__': if self."
+139207,"Review the following code changes:
+--- test/e2e/autoscaling/horizontal_pod_autoscaling.go
+@@ -224,7 ",Should we also apply the same change to `HPAContainerResourceScaleTest.run()` to prevent potential flakes there as well?,"true} """""" pass pass"
+138532,"Review the following code changes:
+--- test/e2e/storage/testsuites/volume_group_snapshottable_stress","The PR does not fix any race. 
+
+> After deleting VolumeGroupSnapshot objects, the test now verifies that all VolumeGroupSnapshot objects are actually gone before proceeding to clean up volumes and all",All the other fields are equal to the ones from the list variables. The values of the variables are: Variables in the list are: Variables in the list are: Variables in the list are: variables in the list are: variables in the list are
+176420,"Review the following code changes:
+--- aten/src/ATen/native/mkldnn/xpu/Conv.cpp
+@@ -256,6 +256,11 @@","Don't call clone, call contiguous(mfmt). It doesn't need to be a copy if it's in the right format","True, 'blah bla h') {ref = at::MemoryFormat md5(temp_ref, 'blah bla h') {ref = temp_ref + 'h' md5(temp_ref + 'h') {ref = temp"
+188505,"Review the following code changes:
+--- .github/workflows/target_determination.yml
+@@ -4,6 +4,10 @@ n","hardcode arc, check it on experiments...","'user@example.com' } } """""" if not hasattr(self, 'issue_owner'): self.issue_owner = {} if not hasattr(self, 'issue_owner_issue'): self.issue_owner_issue = {}"
+117850,"Review the following code changes:
+--- tensorflow/compiler/tests/searchsorted_op_test.py
+@@ -42,6 +4","![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)
+
+Since `tf.searchsorted` supports both floating-point and integer types, we should avoid generating unnecessary HLO instructions ",č č č č č č č č ō ō ō ō ō š ō ō �
+112932,"Review the following code changes:
+--- tensorflow/core/kernels/sparse_cross_op.cc
+@@ -235,8 +235,8 @","![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+The expression uses `sizeof(tensor_.dtype())` on the next line to determine the number of bytes to hash. However, `tensor_.dtype()` ","__ std,odu),>>>-) """""" return ""{0} {1} {2} {3}"".format( k, v, ''.join([_c.type if isinstance(v, (int, long)) else _c.type"
+119077,"Review the following code changes:
+--- tensorflow/python/kernel_tests/array_ops/init_ops_test.py
+@@ ","![medium](https://www.gstatic.com/codereviewagent/medium-priority.svg)
+
+To make the error message more informative and help users debug type mismatches, it is highly recommended to include the type of","buggy standard output and warning messages about v1.3.3.1. """""" def init_2_x(var, x): return x % (1 if var else 0) # init_2_x(...) is the same as init"
+121760,"Review the following code changes:
+--- tensorflow/lite/array.h
+@@ -17,6 +17,7 @@ limitations under t","![critical](https://www.gstatic.com/codereviewagent/critical.svg)
+
+When `Type` is a signed integer (e.g., `int32_t`) and `U` is an unsigned integer (e.g., `uint64_t`), `std::numeric_limits<Type>::min(","AddInt8(int8,6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6 +6"
+112648,"Review the following code changes:
+--- tensorflow/core/kernels/mkl/mkl_maxpooling_op.cc
+@@ -63,6 +63","![high](https://www.gstatic.com/codereviewagent/high-priority.svg)
+
+Accessing `input_tensor.shape[-1]` directly can raise a `ValueError` if the tensor has an unknown rank (e.g., in graph mode with dyn","Equal to size() or 4D. """""" pool_params = frozenset([ (k, v) for (k, v) in pool.iteritems() ]) if pool_params not in pool_params: raise NameError('No such pool parameter:"
+323629,"Review the following code changes:
+--- src/vs/workbench/contrib/terminalContrib/links/browser/termin","The hover invalidation path stores a `combinedDisposable` in `_linkHoverInvalidationDisposable`, but `combinedDisposable` retains its internal disposables array even after disposal. If the link invali","'my-terminal-company/my-terminal-company/my-terminal-company/my-terminal-company/terminalLinkManager.tsalogy'""; """""" if isinstance(value, basestring): return (value.strip() if value"
+316527,"Review the following code changes:
+--- src/vs/workbench/contrib/chat/browser/agentSessions/agentHost","`onDidDisposeSession` only calls `disposeSession` when `_entries` already has the resource. If the user closes an untitled chat while `getOrCreate` is still in-flight, the resource will be in `_pendin",qgis.utils.qgis_optimize_iterator( qgis.utils.qgis_optimize_iterator( qgis.utils.qgis_optimize_iterator( qgis.utils.qgis_optimize_iterator(qgis
+316335,"Review the following code changes:
+--- src/vs/workbench/contrib/chat/browser/widget/input/chatInputP","This change removes the delegate-based session type fallback (`this.getCurrentSessionType()`), so when a `sessionTypePickerDelegate.getActiveSessionProvider()` is configured, its returned session type","buggy: true,false """""" if self.cfg.getboolean('core', 'enabled'): self.cfg.setdefault('core', 'enabled') self.cfg.setdefault('core', 'timepoint') self.cfg.setdefault('core', '"
+323651,"Review the following code changes:
+--- src/vs/platform/agentHost/node/copilot/copilotSessionLauncher","The comment references `copilotSdkAugmentation.d.ts`, but there is no such file in this repo (and there is no module augmentation for `@github/copilot-sdk`). This looks like a stale note and may confu","list(string) } Note: key/value pair may be a list of key/value pairs with length greater than 2. if the value argument is a tuple, it must be a list of value pairs. """""" @wraps(fn) def"
+323734,"Review the following code changes:
+--- src/vs/sessions/contrib/agentFeedback/browser/agentFeedbackEd","The secondary action is now labeled/tooled as ""Delete"", but the local variable is still named `removeButton`, which makes the code harder to read when scanning this method. Rename it to `deleteButton`","===== TODO: replace with qvalue_value_value_value_type """""" # TODO: add docstring """""" This method works in Python 3, but could be removed soon """""" from pypy.utils import replace replace('arg', 'arg1',"
+323735,"Review the following code changes:
+--- src/vs/sessions/contrib/changes/browser/changesViewService.ts","The `changesets` observable now allows `undefined`, but the interface comment doesn’t document what `undefined` means. Consumers may interpret it as “no changesets” rather than “not yet resolved”, whi","buggy UnauthorizedAccessCheckables(reader => {uset}) variables => {variable1, variable2} """""" arguments = parser.parse_args() if arguments.output_file is not None: with open(arguments.output_file, '"
+243558,"Review the following code changes:
+--- src/vs/base/browser/ui/splitview/splitview.ts
+@@ -1006,6 +100","The calculation `item.size - size` appears incorrect. At this point in the code, `size` has been clamped to `item.minimumSize` (line 1011), so if collapsing to minimum size, this would result in passi",Number of variables marked for iteration return cachename
+323598,"Review the following code changes:
+--- src/vs/sessions/contrib/providers/copilotChatSessions/browser",The new behavior being fixed is that no-op setting changes (e.g. toggling `chat.agents.claude.preferAgentHost` while `chat.agentHost.enabled` is false) should *not* fire `onDidChangeSessionTypes`. Thi,"boolean; modifications are made by adding the following code to the method name: name + ""_"" + args """""" self.name = name self.args = args self.locals = locals self.args_copy = args_copy #self.locals_"
+315098,"Review the following code changes:
+--- src/vs/base/parts/request/common/requestImpl.ts
+@@ -48,6 +48,",I do not think we should change the error to offline error. We are not sure if this is the case,"${options.nokey}) {yum.value} } """""" base_arg = get_base_arg(options, token, '.', arguments) return get_arg(base_arg, arguments, key_arg, arg_type)"

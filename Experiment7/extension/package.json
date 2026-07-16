@@ -1,0 +1,98 @@
+{
+  "name": "code-review-assistant",
+  "displayName": "Code Review Assistant",
+  "description": "智能代码审查插件 - 基于深度学习与大语言模型",
+  "version": "1.0.0",
+  "publisher": "student",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:codeReviewPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeReview.predict",
+        "title": "Code Review: 预测合并结果"
+      },
+      {
+        "command": "codeReview.review",
+        "title": "Code Review: 生成审查意见"
+      },
+      {
+        "command": "codeReview.refresh",
+        "title": "Code Review: 刷新结果"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codeReview.predict",
+          "group": "code_review"
+        },
+        {
+          "command": "codeReview.review",
+          "group": "code_review"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeReviewSidebar",
+          "title": "Code Review",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "codeReviewSidebar": [
+        {
+          "type": "webview",
+          "id": "codeReviewPanel",
+          "name": "审查结果"
+        },
+        {
+          "type": "webview",
+          "id": "codeReviewHistory",
+          "name": "历史记录"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code Review Assistant",
+      "properties": {
+        "codeReview.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:5000",
+          "description": "Python 后端服务地址"
+        },
+        "codeReview.defaultModel": {
+          "type": "string",
+          "enum": [
+            "llm",
+            "codebert",
+            "svm",
+            "rf"
+          ],
+          "default": "llm",
+          "description": "默认使用的预测模型"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "watch": "tsc -watch -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "typescript": "^7.0.2"
+  }
+}
